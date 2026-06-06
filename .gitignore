@@ -79,3 +79,4 @@ gh-bin
 
 # Lock files (optional - uncomment if you want to exclude)
 # bun.lock
+worklog.md

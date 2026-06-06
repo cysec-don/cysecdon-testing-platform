@@ -35,6 +35,39 @@ import {
 } from '@/lib/data';
 import { toast } from 'sonner';
 
+// ─── Answer Format Examples per Topic ─────────────────────────────────
+const ANSWER_FORMAT_EXAMPLES: Record<string, { example: string; hint: string }> = {
+  'OSI Model': { example: 'layer3_network', hint: 'Use format: layer{number}_{name}' },
+  'IP Addressing': { example: '172.16.0.0', hint: 'Use IP addresses, CIDR, or counts like 14_hosts' },
+  'Ports': { example: 'mysql', hint: 'Use the service name or port### format' },
+  'Protocols': { example: 'tcp', hint: 'Use the protocol or record type name' },
+  'DNS Lookup': { example: 'mail1_apex_dynamics_com', hint: 'Use underscores for dots in hostnames' },
+  'Host': { example: 'aaaa_record', hint: 'Use the DNS record type name' },
+  'Dig': { example: '10_a_records', hint: 'Use count_type format' },
+  'Ping': { example: '2_ms', hint: 'Use number_ms for round-trip time' },
+  'Fping': { example: '8_hosts_alive', hint: 'Use count_hosts_alive format' },
+  'Nping': { example: 'ports_22_80_443_open', hint: 'Use ports_##_##_##_open format' },
+  'Hping3': { example: 'port_8080_filtered', hint: 'Use port_####_filtered/open format' },
+  'Shodan': { example: 'vnc_port_5900', hint: 'Use service_port_#### format' },
+  'DNSRecon': { example: 'dev_apex_dynamics_com', hint: 'Use underscores for dots in hostnames' },
+  'Nmap': { example: '8.9p1', hint: 'Use the exact version string or OS name' },
+  'Wireshark': { example: 'reverse_shell_http', hint: 'Describe the attack type_protocol' },
+  'Nikto': { example: 'apache_2.4.49', hint: 'Use service_version format' },
+  'Gobuster': { example: '/backup', hint: 'Use the path starting with /' },
+  'Burp Suite': { example: 'username_sql_injection', hint: 'Use parameter_vuln_type format' },
+  'CyberChef': { example: 'flag_decoded_success', hint: 'Use the decoded value directly' },
+  'SQLMap': { example: 'boolean_based_blind', hint: 'Use the SQLi type name' },
+  'Searchsploit': { example: '36742', hint: 'Use the Exploit-DB ID number' },
+  'Metasploit Framework': { example: '10.0.5.20', hint: 'Use the IP address value' },
+  'Social Engineering': { example: 'evil_phish_42_com', hint: 'Use underscores for dots in domain' },
+  'SEToolkit': { example: 'login_apex_dynamics_com', hint: 'Use underscores for dots in cloned URL' },
+  'Full Red Team Operations': { example: '10.0.5.200', hint: 'Use the IP address of the target' },
+};
+
+function getFormatExample(topic: string): { example: string; hint: string } {
+  return ANSWER_FORMAT_EXAMPLES[topic] || { example: 'your_answer', hint: 'Type your answer using lowercase and underscores' };
+}
+
 // ─── Navigation Items ────────────────────────────────────────────────
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: HomeIcon },
@@ -835,7 +868,7 @@ function MissionDetailView() {
                 <div className="flex items-center gap-0">
                   <span className="px-3 py-2.5 bg-muted/50 border border-r-0 border-input rounded-l-md text-sm font-mono text-muted-foreground whitespace-nowrap select-none">CYSECDON{'{'}</span>
                   <Input
-                    placeholder="type_your_answer"
+                    placeholder={getFormatExample(level.topic).example}
                     value={flagInput}
                     onChange={(e) => setFlagInput(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSubmitFlag()}
@@ -845,7 +878,12 @@ function MissionDetailView() {
                   <span className="px-3 py-2.5 bg-muted/50 border border-l-0 border-input rounded-r-md text-sm font-mono text-muted-foreground select-none">{'}'}</span>
                 </div>
                 <div className="flex items-center justify-between mt-3">
-                  <p className="text-xs text-muted-foreground">Just type the answer inside the braces</p>
+                  <div className="flex items-center gap-2">
+                    <Info className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                    <p className="text-xs text-muted-foreground">
+                      {getFormatExample(level.topic).hint}
+                    </p>
+                  </div>
                   <Button
                     onClick={handleSubmitFlag}
                     disabled={!flagInput.trim()}
@@ -853,6 +891,17 @@ function MissionDetailView() {
                   >
                     <Send className="w-4 h-4 mr-2" /> Submit Answer
                   </Button>
+                </div>
+                <div className="mt-3 p-2.5 rounded-md bg-muted/30 border border-border/50">
+                  <p className="text-[11px] text-muted-foreground mb-1.5 font-medium">Format Examples:</p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1">
+                    <span className="text-[11px] font-mono text-cyan-400/80">
+                      e.g. CYSECDON{'{'}{getFormatExample(level.topic).example}{'}'}
+                    </span>
+                    <span className="text-[11px] font-mono text-muted-foreground/60">
+                      just type: <span className="text-emerald-400/80">{getFormatExample(level.topic).example}</span>
+                    </span>
+                  </div>
                 </div>
               </CardContent>
             </Card>

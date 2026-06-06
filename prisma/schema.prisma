@@ -1,0 +1,186 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  studentId     String   @unique
+  cohort        String   @default("Alpha-1")
+  country       String   @default("Nigeria")
+  school        String   @default("CysecDon Academy")
+  avatar        String?
+  currentLevel  Int      @default(1)
+  xp            Int      @default(0)
+  rank          String   @default("Recruit")
+  bio           String?
+  role          String   @default("student") // student, instructor, admin
+  
+  // Stats
+  totalChallengesCompleted Int     @default(0)
+  totalDocumentationSubmitted Int  @default(0)
+  totalReflectionsWritten Int      @default(0)
+  averageAccuracy          Float   @default(0)
+  totalTimeSpent           Int     @default(0) // in minutes
+  streakDays               Int     @default(0)
+  lastActiveDate           DateTime?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  submissions    Submission[]
+  achievements   StudentAchievement[]
+  evidence       Evidence[]
+  journalEntries JournalEntry[]
+  certificates   Certificate[]
+  skillProgress  SkillProgress[]
+}
+
+model Level {
+  id          String @id @default(cuid())
+  levelNumber Int    @unique
+  title       String
+  topic       String
+  phase       Int    // 1-7
+  difficulty  String @default("Beginner") // Beginner, Intermediate, Advanced, Expert, Elite, Nightmare
+  xpReward    Int
+  
+  // Content
+  explanation     String
+  objectives      String // JSON array
+  storyContext    String
+  hints           String // JSON array
+  hiddenClues     String // JSON array
+  flag            String
+  documentationReqs String
+  reflectionQuestions String // JSON array
+  bonusObjectives String // JSON array
+  
+  // Curve ball
+  curveBallType   String? // ICMP blocked, DNS blocked, etc.
+  curveBallDescription String?
+  
+  // Prerequisites
+  prerequisiteLevel Int?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  submissions Submission[]
+}
+
+model Submission {
+  id          String @id @default(cuid())
+  studentId   String
+  levelId     String
+  flagSubmitted   String
+  isCorrect       Boolean @default(false)
+  xpEarned        Int     @default(0)
+  
+  // Documentation
+  commandsUsed    String?
+  screenshots     String? // JSON array of URLs
+  findings        String?
+  analysis        String?
+  remediation     String?
+  lessonsLearned  String?
+  
+  // Reflection
+  whatLearned         String?
+  whatWasDifficult    String?
+  howSolved           String?
+  whichTopicsHelped   String?
+  whatDifferently     String?
+  
+  // Bonus
+  bonusCompleted  Boolean @default(false)
+  bonusXpEarned   Int     @default(0)
+  
+  timeSpent Int? // in minutes
+  hintsUsed Int  @default(0)
+  
+  status String @default("pending") // pending, approved, rejected
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id])
+  level   Level   @relation(fields: [levelId], references: [id])
+}
+
+model Achievement {
+  id          String @id @default(cuid())
+  name        String
+  description String
+  icon        String
+  levelRequirement Int // Level at which this is awarded
+  category    String // Network, Recon, Enum, WebSec, Exploit, PostExploit, SocialEng, Elite
+  badgeColor  String @default("#10b981")
+  
+  studentAchievements StudentAchievement[]
+}
+
+model StudentAchievement {
+  id          String   @id @default(cuid())
+  studentId   String
+  achievementId String
+  unlockedAt  DateTime @default(now())
+
+  student     Student    @relation(fields: [studentId], references: [id])
+  achievement Achievement @relation(fields: [achievementId], references: [id])
+}
+
+model Evidence {
+  id        String @id @default(cuid())
+  studentId String
+  levelId   String?
+  type      String // screenshot, report, pcap, notes, log, command, finding
+  title     String
+  content   String // base64 or text content
+  fileName  String?
+  
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id])
+}
+
+model JournalEntry {
+  id        String   @id @default(cuid())
+  studentId String
+  levelId   String?
+  content   String
+  mood      String? // confident, struggling, breakthrough, frustrated
+  
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id])
+}
+
+model Certificate {
+  id          String @id @default(cuid())
+  studentId   String
+  type        String // completion, skill, phase, elite
+  title       String
+  description String
+  verificationCode String @unique
+  issuedAt    DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id])
+}
+
+model SkillProgress {
+  id        String @id @default(cuid())
+  studentId String
+  skillName String
+  category  String // Networking, Recon, Enumeration, WebSec, Exploitation, SocialEng
+  level     Int    @default(0) // 0-100
+  xpInSkill Int    @default(0)
+
+  student Student @relation(fields: [studentId], references: [id])
+}

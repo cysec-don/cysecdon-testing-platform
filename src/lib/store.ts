@@ -47,11 +47,11 @@ interface AppState {
 
 const defaultStudent: StudentProfile = {
   name: 'Agent Cipher',
-  email: 'cipher@cysecdon.com',
+  email: 'cipher@ctp.com',
   studentId: 'CYSEC-2024-0001',
   cohort: 'Alpha-1',
   country: 'Nigeria',
-  school: 'CysecDon Academy',
+  school: 'CysecDon Testing Platform (CTP)',
   avatar: '',
   currentLevel: 1,
   xp: 0,

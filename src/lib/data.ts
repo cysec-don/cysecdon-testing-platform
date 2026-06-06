@@ -141,7 +141,7 @@ export const ACHIEVEMENTS: AchievementData[] = [
   { id: 'exploitation-specialist', name: 'Exploitation Specialist', description: 'Skilled in exploitation techniques.', icon: '⚡', levelRequirement: 800, category: 'Exploitation', badgeColor: '#f97316' },
   { id: 'post-exploitation-operator', name: 'Post-Exploitation Operator', description: 'Capable in post-exploitation operations.', icon: '🎯', levelRequirement: 900, category: 'PostExploit', badgeColor: '#dc2626' },
   { id: 'social-engineering-analyst', name: 'Social Engineering Analyst', description: 'Aware of social engineering threats.', icon: '🎭', levelRequirement: 975, category: 'SocialEng', badgeColor: '#a855f7' },
-  { id: 'cysecdon-elite-operator', name: 'CysecDon Elite Operator', description: 'Completed all 1000 levels.', icon: '🏆', levelRequirement: 1000, category: 'Elite', badgeColor: '#eab308' },
+  { id: 'cysecdon-elite-operator', name: 'CTP Elite Operator', description: 'Completed all 1000 levels.', icon: '🏆', levelRequirement: 1000, category: 'Elite', badgeColor: '#eab308' },
 ];
 
 export const RANKS: { name: string; xpThreshold: number }[] = [

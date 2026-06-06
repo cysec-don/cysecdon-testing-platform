@@ -102,14 +102,14 @@ function Sidebar() {
       className="h-screen bg-card/80 backdrop-blur-xl border-r border-border flex flex-col fixed left-0 top-0 z-40"
     >
       {/* Logo */}
-      <div className="flex items-center gap-3 p-4 border-b border-border">
-        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center flex-shrink-0">
-          <Shield className="w-6 h-6 text-white" />
+      <div className="flex items-center gap-3 p-3 border-b border-border">
+        <div className="w-11 h-11 rounded-lg overflow-hidden flex-shrink-0">
+          <img src="/ctp-logo.png" alt="CTP Logo" className="w-full h-full object-cover" />
         </div>
         {!sidebarCollapsed && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="overflow-hidden">
             <h1 className="font-bold text-sm tracking-wide">CysecDon</h1>
-            <p className="text-[10px] text-muted-foreground">CyberSecurity Tester</p>
+            <p className="text-[10px] text-muted-foreground">Testing Platform (CTP)</p>
           </motion.div>
         )}
         <Button variant="ghost" size="icon" className="ml-auto flex-shrink-0" onClick={toggleSidebar}>
@@ -196,19 +196,22 @@ function DashboardView() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-500/10 via-transparent to-cyan-500/10" />
           <CardContent className="p-6 relative">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <h2 className="text-2xl font-bold mb-1">Welcome back, {student.name}</h2>
-                <p className="text-muted-foreground">Continue your mission at Apex Dynamics Corporation</p>
-                <div className="flex items-center gap-3 mt-3">
-                  <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30">
-                    <Shield className="w-3 h-3 mr-1" /> {student.rank}
-                  </Badge>
-                  <Badge variant="outline" className="gap-1">
-                    <Zap className="w-3 h-3" /> {student.xp} XP
-                  </Badge>
-                  <Badge variant="outline" className="gap-1">
-                    <Target className="w-3 h-3" /> Level {student.currentLevel}
-                  </Badge>
+              <div className="flex items-start gap-4">
+                <img src="/ctp-logo.png" alt="CTP" className="w-16 h-16 rounded-xl object-cover flex-shrink-0 border border-emerald-500/20" />
+                <div>
+                  <h2 className="text-2xl font-bold mb-1">Welcome back, {student.name}</h2>
+                  <p className="text-muted-foreground">Continue your mission at Apex Dynamics Corporation</p>
+                  <div className="flex items-center gap-3 mt-3">
+                    <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30">
+                      <Shield className="w-3 h-3 mr-1" /> {student.rank}
+                    </Badge>
+                    <Badge variant="outline" className="gap-1">
+                      <Zap className="w-3 h-3" /> {student.xp} XP
+                    </Badge>
+                    <Badge variant="outline" className="gap-1">
+                      <Target className="w-3 h-3" /> Level {student.currentLevel}
+                    </Badge>
+                  </div>
                 </div>
               </div>
               <div className="text-right">
@@ -1578,7 +1581,7 @@ function PortfolioView() {
 
   const generateLinkedInPost = () => {
     const latestAchievement = achievements[achievements.length - 1];
-    return `🎯 Cybersecurity Milestone Unlocked!\n\nI've ${latestAchievement ? `earned the "${latestAchievement.name}" achievement` : `completed ${completedLevels.length} challenges`} on CysecDon — a comprehensive cybersecurity knowledge platform.\n\n${latestAchievement ? `🔑 Key Skills: ${latestAchievement.category}\n` : ''}📊 Progress: ${completedLevels.length}/1000 levels completed\n⚡ Current Rank: ${student.rank}\n\n#CyberSecurity #EthicalHacking #PenTesting #CysecDon #InfoSec #RedTeam`;
+    return `🎯 Cybersecurity Milestone Unlocked!\n\nI've ${latestAchievement ? `earned the "${latestAchievement.name}" achievement` : `completed ${completedLevels.length} challenges`} on CysecDon Testing Platform (CTP) — a comprehensive cybersecurity knowledge platform.\n\n${latestAchievement ? `🔑 Key Skills: ${latestAchievement.category}\n` : ''}📊 Progress: ${completedLevels.length}/1000 levels completed\n⚡ Current Rank: ${student.rank}\n\n#CyberSecurity #EthicalHacking #PenTesting #CTP #InfoSec #RedTeam`;
   };
 
   return (
@@ -1684,7 +1687,7 @@ function PortfolioView() {
                   `Demonstrated proficiency in penetration testing methodology from initial reconnaissance through exploitation, documentation, and remediation`,
                   `Earned ${achievements.length} professional certifications including ${achievements.map(a => a.name).join(', ') || 'pending achievements'}`,
                   `Authored ${submissions.length} detailed technical documentation reports including commands, findings, analysis, and remediation recommendations`,
-                  `Achieved ${student.rank} rank on CysecDon cybersecurity platform with ${student.xp} XP across diverse skill domains`,
+                  `Achieved ${student.rank} rank on CysecDon Testing Platform (CTP) with ${student.xp} XP across diverse skill domains`,
                 ].map((bullet, i) => (
                   <div key={i} className="flex items-start gap-2 p-3 rounded-lg bg-muted/30">
                     <Briefcase className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
@@ -1723,7 +1726,7 @@ function PortfolioView() {
             <CardContent>
               <Textarea
                 readOnly
-                value={`🚀 Cybersecurity Update: Reached Level ${completedLevels.length} on @CysecDon! Current rank: ${student.rank}. ${achievements.length > 0 ? `Latest achievement: ${achievements[achievements.length - 1].name}` : ''} #CyberSecurity #EthicalHacking #CysecDon`}
+                value={`🚀 Cybersecurity Update: Reached Level ${completedLevels.length} on @CysecDonCTP! Current rank: ${student.rank}. ${achievements.length > 0 ? `Latest achievement: ${achievements[achievements.length - 1].name}` : ''} #CyberSecurity #EthicalHacking #CTP`}
                 rows={3}
                 className="text-sm"
               />

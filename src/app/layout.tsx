@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CysecDon — CyberSecurity Knowledge Tester",
+  title: "CysecDon Testing Platform (CTP)",
   description: "The most comprehensive cybersecurity knowledge validation and skill-development platform. Learn, hack, and prove your skills from beginner to elite operator.",
-  keywords: ["cybersecurity", "ethical hacking", "penetration testing", "CTF", "training", "CysecDon"],
+  keywords: ["cybersecurity", "ethical hacking", "penetration testing", "CTF", "training", "CTP", "CysecDon Testing Platform"],
 };
 
 export default function RootLayout({

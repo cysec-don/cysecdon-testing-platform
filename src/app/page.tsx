@@ -489,7 +489,7 @@ function MissionDetailView() {
   const [flagInput, setFlagInput] = useState('');
   const [showHints, setShowHints] = useState(false);
   const [hintsRevealed, setHintsRevealed] = useState(0);
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState('challenge');
   const [docForm, setDocForm] = useState({ commands: '', findings: '', analysis: '', remediation: '', lessons: '' });
   const [refForm, setRefForm] = useState({ learned: '', difficult: '', solved: '', topics: '', differently: '' });
 
@@ -678,6 +678,84 @@ function MissionDetailView() {
         </TabsContent>
 
         <TabsContent value="challenge" className="space-y-4 mt-4">
+          {/* Scenario */}
+          <Card className="border-purple-500/20 bg-purple-500/5">
+            <CardContent className="p-5">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                  <FileCode className="w-5 h-5 text-purple-400" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm mb-2 text-purple-300">SCENARIO</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{level.challenge.scenario}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* The Question */}
+          <Card className="border-emerald-500/30 bg-emerald-500/5">
+            <CardContent className="p-5">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                  <Target className="w-5 h-5 text-emerald-400" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm mb-2 text-emerald-300">YOUR MISSION</h3>
+                  <p className="text-sm leading-relaxed font-medium">{level.challenge.question}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Data to Analyze */}
+          <Card className="border-cyan-500/20">
+            <CardHeader className="pb-2">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Terminal className="w-4 h-4 text-cyan-400" /> Data to Analyze
+                </CardTitle>
+                <div className="flex items-center gap-2">
+                  <Badge variant="outline" className="text-[10px] gap-1">
+                    <Monitor className="w-3 h-3" /> {level.challenge.dataType.toUpperCase()}
+                  </Badge>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 gap-1 text-xs"
+                    onClick={() => { navigator.clipboard.writeText(level.challenge.data); toast.success('Copied to clipboard!'); }}
+                  >
+                    <Copy className="w-3 h-3" /> Copy
+                  </Button>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="bg-[#0d1117] rounded-lg border border-[#30363d] overflow-hidden">
+                <div className="flex items-center gap-1.5 px-4 py-2 bg-[#161b22] border-b border-[#30363d]">
+                  <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+                  <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
+                  <span className="w-3 h-3 rounded-full bg-[#28c840]" />
+                  <span className="text-xs text-[#8b949e] ml-2 font-mono">
+                    {level.challenge.dataType === 'terminal' ? 'terminal' :
+                     level.challenge.dataType === 'http' ? 'http-request' :
+                     level.challenge.dataType === 'email' ? 'email-headers' :
+                     level.challenge.dataType === 'log' ? 'log-viewer' :
+                     level.challenge.dataType === 'pcap' ? 'wireshark' :
+                     level.challenge.dataType === 'config' ? 'config-file' :
+                     level.challenge.dataType === 'code' ? 'source-code' :
+                     level.challenge.dataType === 'json' ? 'json-viewer' :
+                     level.challenge.dataType === 'xml' ? 'xml-viewer' :
+                     level.challenge.dataType === 'table' ? 'data-table' : 'output'}
+                  </span>
+                </div>
+                <pre className="p-4 text-[13px] leading-relaxed text-[#c9d1d9] font-mono overflow-x-auto whitespace-pre-wrap max-h-96 overflow-y-auto">
+                  <code>{level.challenge.data}</code>
+                </pre>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Hints */}
           <Card>
             <CardHeader className="pb-2">
@@ -731,33 +809,39 @@ function MissionDetailView() {
           </Card>
 
           {/* Flag Submission */}
-          <Card className={isCompleted ? 'border-emerald-500/30 bg-emerald-500/5' : ''}>
+          <Card className={isCompleted ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-amber-500/20'}>
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
-                <Flag className="w-4 h-4 text-emerald-500" /> Flag Submission
+                <Flag className="w-4 h-4 text-emerald-500" /> Submit Your Answer
               </CardTitle>
             </CardHeader>
             <CardContent>
               {isCompleted ? (
                 <div className="flex items-center gap-2 text-emerald-400">
                   <Check className="w-5 h-5" />
-                  <span className="font-medium">Flag captured! This mission is complete.</span>
+                  <div>
+                    <span className="font-medium">Flag captured! +{level.xpReward} XP earned.</span>
+                    <p className="text-xs text-muted-foreground mt-1 font-mono">{level.flag}</p>
+                  </div>
                 </div>
               ) : (
-                <div className="flex gap-2">
-                  <Input
-                    placeholder="CYSECDON{...}"
-                    value={flagInput}
-                    onChange={(e) => setFlagInput(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && handleSubmitFlag()}
-                    className="font-mono"
-                  />
-                  <Button
-                    onClick={handleSubmitFlag}
-                    className="bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 flex-shrink-0"
-                  >
-                    <Send className="w-4 h-4 mr-1" /> Submit
-                  </Button>
+                <div>
+                  <p className="text-xs text-muted-foreground mb-2">Enter your answer in the flag format: CYSECDON{'{}'}...</p>
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="CYSECDON{your_answer_here}"
+                      value={flagInput}
+                      onChange={(e) => setFlagInput(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && handleSubmitFlag()}
+                      className="font-mono"
+                    />
+                    <Button
+                      onClick={handleSubmitFlag}
+                      className="bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 flex-shrink-0"
+                    >
+                      <Send className="w-4 h-4 mr-1" /> Submit
+                    </Button>
+                  </div>
                 </div>
               )}
             </CardContent>

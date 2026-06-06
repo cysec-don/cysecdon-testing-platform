@@ -36,19 +36,46 @@ yarn-error.log*
 # vercel
 .vercel
 
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 local-*
+
+# IDE and AI tools
 .claude
 .z-ai-config
+
+# Logs
 *.log
 dev.log
 dev.out.log
+server.log
+
+# Test and prompt files
 test
 prompt
 
-server.log
-# Skills directory
-/skills/gh-bin
+# Skills directory (internal tooling)
+/skills/
+
+# Build artifacts
+gh-bin
+
+# Database files
+/db/
+
+# Upload and download directories
+/upload/
+/download/
+
+# Mini-services
+/mini-services/
+
+# Scripts
+/.zscripts/
+
+# Examples (not part of the platform)
+/examples/
+
+# Lock files (optional - uncomment if you want to exclude)
+# bun.lock

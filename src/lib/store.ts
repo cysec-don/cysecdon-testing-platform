@@ -102,7 +102,13 @@ export const useAppStore = create<AppState>()(
         const level = state.levels.find((l) => l.levelNumber === levelId);
         if (!level) return false;
 
-        const isCorrect = flag.trim().toUpperCase() === level.flag.toUpperCase();
+        // Extract the inner value from CYSECDON{...} format for comparison
+        const extractInner = (f: string) => {
+          const trimmed = f.trim();
+          const match = trimmed.match(/^CYSECDON\{(.+)\}$/i);
+          return match ? match[1].trim().toUpperCase() : trimmed.toUpperCase();
+        };
+        const isCorrect = extractInner(flag) === extractInner(level.flag);
         if (isCorrect) {
           const xpEarned = level.xpReward;
           const newXP = state.student.xp + xpEarned;

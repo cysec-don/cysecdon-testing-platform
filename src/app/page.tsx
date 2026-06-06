@@ -510,16 +510,18 @@ function MissionDetailView() {
 
   const handleSubmitFlag = () => {
     if (!flagInput.trim()) {
-      toast.error('Please enter a flag');
+      toast.error('Please enter your answer');
       return;
     }
-    const correct = submitFlag(level.levelNumber, flagInput);
+    // Auto-wrap in CYSECDON{} if user didn't include it
+    const fullFlag = flagInput.trim().match(/^CYSECDON\{.+\}$/i) ? flagInput.trim() : `CYSECDON{${flagInput.trim()}}`;
+    const correct = submitFlag(level.levelNumber, fullFlag);
     if (correct) {
-      toast.success(`Flag accepted! +${level.xpReward} XP earned!`, {
-        description: `You completed Level ${level.levelNumber}: ${level.title}`,
+      toast.success(`Correct! +${level.xpReward} XP earned!`, {
+        description: `Level ${level.levelNumber}: ${level.title} — Completed!`,
       });
     } else {
-      toast.error('Incorrect flag. Try again!');
+      toast.error('Incorrect answer. Try again!');
     }
   };
 
@@ -808,44 +810,53 @@ function MissionDetailView() {
             </CardContent>
           </Card>
 
-          {/* Flag Submission */}
-          <Card className={isCompleted ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-amber-500/20'}>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base flex items-center gap-2">
-                <Flag className="w-4 h-4 text-emerald-500" /> Submit Your Answer
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isCompleted ? (
-                <div className="flex items-center gap-2 text-emerald-400">
-                  <Check className="w-5 h-5" />
+          {/* Answer Submission — Simplified */}
+          {isCompleted ? (
+            <Card className="border-emerald-500/40 bg-emerald-500/10">
+              <CardContent className="p-5">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-7 h-7 text-emerald-400" />
+                  </div>
                   <div>
-                    <span className="font-medium">Flag captured! +{level.xpReward} XP earned.</span>
-                    <p className="text-xs text-muted-foreground mt-1 font-mono">{level.flag}</p>
+                    <p className="font-bold text-emerald-300 text-base">Challenge Complete!</p>
+                    <p className="text-sm text-muted-foreground">+{level.xpReward} XP earned</p>
+                    <p className="text-xs font-mono text-muted-foreground mt-1">Answer: {level.flag}</p>
                   </div>
                 </div>
-              ) : (
-                <div>
-                  <p className="text-xs text-muted-foreground mb-2">Enter your answer in the flag format: CYSECDON{'{}'}...</p>
-                  <div className="flex gap-2">
-                    <Input
-                      placeholder="CYSECDON{your_answer_here}"
-                      value={flagInput}
-                      onChange={(e) => setFlagInput(e.target.value)}
-                      onKeyDown={(e) => e.key === 'Enter' && handleSubmitFlag()}
-                      className="font-mono"
-                    />
-                    <Button
-                      onClick={handleSubmitFlag}
-                      className="bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 flex-shrink-0"
-                    >
-                      <Send className="w-4 h-4 mr-1" /> Submit
-                    </Button>
-                  </div>
+              </CardContent>
+            </Card>
+          ) : (
+            <Card className="border-amber-500/30 bg-amber-500/5">
+              <CardContent className="p-5">
+                <h3 className="font-bold text-sm mb-3 text-amber-300 flex items-center gap-2">
+                  <KeyRound className="w-4 h-4" /> YOUR ANSWER
+                </h3>
+                <div className="flex items-center gap-0">
+                  <span className="px-3 py-2.5 bg-muted/50 border border-r-0 border-input rounded-l-md text-sm font-mono text-muted-foreground whitespace-nowrap select-none">CYSECDON{'{'}</span>
+                  <Input
+                    placeholder="type_your_answer"
+                    value={flagInput}
+                    onChange={(e) => setFlagInput(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleSubmitFlag()}
+                    className="font-mono rounded-none border-x-0 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-emerald-500/50"
+                    autoFocus
+                  />
+                  <span className="px-3 py-2.5 bg-muted/50 border border-l-0 border-input rounded-r-md text-sm font-mono text-muted-foreground select-none">{'}'}</span>
                 </div>
-              )}
-            </CardContent>
-          </Card>
+                <div className="flex items-center justify-between mt-3">
+                  <p className="text-xs text-muted-foreground">Just type the answer inside the braces</p>
+                  <Button
+                    onClick={handleSubmitFlag}
+                    disabled={!flagInput.trim()}
+                    className="bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500"
+                  >
+                    <Send className="w-4 h-4 mr-2" /> Submit Answer
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </TabsContent>
 
         <TabsContent value="documentation" className="space-y-4 mt-4">
